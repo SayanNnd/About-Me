@@ -1,8 +1,8 @@
 ## Why I built this
 
-When I switch projects, opening the editor is the easy part. Then I have to start the frontend in one folder, the API in another, and remember what else that project needs before I can see it running. Do that for two projects and suddenly half the terminals on my screen exist to answer one question: *which app is this?*
+When I switch projects, opening the editor is the easy part. Then I have to open multiple command prompts, start the frontend, the API, and remember what else that project needs before I can see it running. Do that for two projects and suddenly half the terminals on my screen exist to answer one question: ***which app is this?***
 
-I built **StackPad** so I could save a project once and bring its whole local stack up with one click. If I want my portfolio and my webring open side by side, I can launch each from the same window and leave both running. I can jump between their logs, open the URL each dev server printed, and see at a glance what actually came up.
+I built **StackPad** so I could save a project once and bring its whole local stack up with one click. If I want multiple projects open side by side, I can launch each from the same window and leave both running. I can jump between their logs, open the URL each dev server printed, and see at a glance what actually came up.
 
 The one-click part starts after setup. StackPad saves the commands and working folders so I can skip the terminal setup next time. The services still take their usual time to start, and they run on my machine.
 
@@ -28,15 +28,15 @@ That distinction shows up everywhere. **Run** on the Projects screen starts the 
 
 ## Putting it through a real project
 
-During testing I used scratch copies of this site and my webring. StackPad detected this site's Vite command, showed the live run in the sidebar, and picked up the URL Vite printed. I could open the site from that link without checking the terminal for a port.
+During testing I used scratch copies of this site and other projects I have. StackPad detected this site's Vite command, showed the live run in the sidebar, and picked up the URL Vite printed. I could open the site from that link without checking the terminal for a port.
 
-The webring was a better test because it had a frontend and a backend. The frontend responded with HTTP 200. The backend's `npm run start` expected a compiled `dist/src/server.js` that wasn't in the scratch copy, so it exited with code `1`. StackPad showed the API failure on its own row while the frontend kept serving. That's what I wanted out of a shared workspace for my dev projects: I can see the entire setup at once and still deal with one problem at a time.
+Another different project was a better test because it had a frontend and a backend. The frontend responded with HTTP 200. The backend's `npm run start` expected a compiled `dist/src/server.js` that wasn't in the scratch copy, so it exited with code `1`. StackPad showed the API failure on its own row while the frontend kept serving. That's what I wanted out of a shared workspace for my dev projects: I can see the entire setup at once and still deal with one problem at a time.
 
 ## How StackPad guesses what to run
 
 The detector walks the root and up to two levels of subfolders, skipping places like `node_modules` and `.git`. It reads manifests and looks at scripts, dependencies, and lockfiles. A Vite project gets a `dev` suggestion when that script exists. For a plain Node project, `start` is usually the first pick, with `dev` as a fallback. It builds an editable draft: the folder, package-manager executable, and arguments to run the script.
 
-The webring test shows exactly where that approach runs out of information. The detector correctly found a `start` script. It couldn't establish that someone had built the file the script needed. A command can be a reasonable suggestion and still fail on the first run. Keeping it editable lets me fix the recipe without treating every build tool or project convention as another special case.
+Different tests shows exactly where that approach runs out of information. The detector correctly found a `start` script. It couldn't establish that someone had built the file the script needed. A command can be a reasonable suggestion and still fail on the first run. Keeping it editable lets me fix the recipe without treating every build tool or project convention as another special case.
 
 I can add a folder I already have or clone a GitHub repository by URL. Either way, I get to review the suggested commands before anything runs. If StackPad proposes an install, it shows the command and the folder first. It can group instances that share a package workspace, so a frontend and API using the same workspace don't get two copies of the same install step. I can save the project without installing anything, which is handy if I already set it up myself.
 
@@ -76,20 +76,6 @@ StackPad uses different signals for those two jobs:
 | StackPad requested the stop | Marks it **Stopped** |
 
 The Windows backend captures stdout and stderr separately. In the Rust session, each completed line is tagged with its instance, checked for configured environment values to redact, and passed through log saving, error classification, and URL detection. Saved log files cap at **20 MB each**. When one hits the cap, it gets a truncation marker, while the live viewer keeps receiving new output. A noisy server can be exactly the one I want to watch.
-
-### The URL is in there somewhere
-
-Here's the kind of output a human has no trouble reading:
-
-```text
-➜  Local:   http://localhost:5173/
-➜  Network: http://192.168.1.20:5173/
-```
-
-The scanner strips terminal color escapes before looking for addresses. For HTTP links it looks for loopback URLs with a valid port, gives `Local:` priority over a qualifying `Network:` candidate, and honors a manually configured browser URL. Expo's `exp://` address is tracked separately so it can feed the QR action.
-
-I like this feature because it drops a small but constant chore. If the dev server picked a different port this time, the link can come from what the process actually printed. That link records an observation from the log; it doesn't mean the app has verified that every route is ready.
-
 <figure class="img-frame">
   <img src="https://raw.githubusercontent.com/SayanNnd/StackPad/0.1.0/docs/screenshots/project-detail.png" alt="StackPad Project Detail with per-instance run controls and a log pane for the selected instance" loading="lazy">
   <figcaption>Fig 2. Project Detail keeps the instance controls and the selected instance's output on the same screen.</figcaption>
@@ -123,14 +109,14 @@ I used coding agents for much of the implementation and test writing, while I se
 
 The missing piece I keep coming back to is **readiness**. Starting the API and the frontend together is enough for a lot of dev setups. It's less useful when the API needs to finish migrations first, or when another process must wait for a health check. “The process is running,” “a port is listening,” and “the service is ready” can all happen at different times. I'd like that distinction to be visible in the app rather than hiding a sleep in somebody's launch script.
 
-I'd also like to make setups shareable. Right now, saving a recipe saves *my* setup. Putting a recipe in the repository could make a fresh clone much easier to run. The interesting question is what a teammate should inherit: commands and working folders are useful; my environment values shouldn't come along for the ride.
+I'd also like to add built-in port forwarding. Right now, if I want someone to try a build running on my machine, I have to either deploy it somewhere or set up a tunnel manually. I want to make that a one-click experience — expose a local port, generate a shareable URL, and let others try the build directly from their browser without having to set anything up themselves.
 
-The workflow I wanted is finally there: open StackPad, click **Run** on the project I want, and get straight to working on it. When I need another project, I can start that too without tearing down the first.
+But the main workflow I wanted is finally there: open StackPad, click **Run** on the project I want, and get straight to working on it. When I need another project, I can start that too without tearing down the first.
 
 ## Try it
 
-The [first Windows x64 release](https://github.com/SayanNnd/StackPad/releases/tag/0.1.0) has an installer and a portable ZIP. The [source and setup instructions](https://github.com/SayanNnd/StackPad) are on GitHub. If you like poking around from a terminal, the repo's sample monorepo is a quick way to see what StackPad detects without launching anything:
+The [first Windows x64 release](https://github.com/SayanNnd/StackPad/releases/tag/0.1.0) has an installer and a portable ZIP. The [source and setup instructions](https://github.com/SayanNnd/StackPad) are on GitHub. 
 
-```powershell
-cargo run --locked -p stackpad-cli -- detect tests/fixtures/monorepo-front-back
-```
+Check them out and if you feel like adding your own ideas to this project any form of Contributions is welcomed :D.
+
+
