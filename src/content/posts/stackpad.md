@@ -118,4 +118,6 @@ But the main workflow I wanted is finally there: open StackPad, click **Run** on
 The [first Windows x64 release](https://github.com/SayanNnd/StackPad/releases/tag/0.1.0) has an installer and a portable ZIP. The [source and setup instructions](https://github.com/SayanNnd/StackPad) are on GitHub. 
 
 Check them out and if you feel like adding your own ideas to this project any form of Contributions is welcomed :D.
+
+***"This song is new to me, but I am honored to be a part of it."***
 <img class="img-frame" src="https://www.spoilermedia.net/wp-content/uploads/2020/01/outer-wilds-review.jpg" alt="BANANA">
