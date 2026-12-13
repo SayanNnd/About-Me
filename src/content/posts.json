@@ -13,8 +13,8 @@
       "Developer Tools"
     ],
     "accent": "amber",
-    "published": false,
-    "featuredOnHome": false,
+    "published": true,
+    "featuredOnHome": true,
     "projectRepo": "StackPad"
   },
   {
