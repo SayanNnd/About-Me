@@ -182,6 +182,6 @@ Special Thanks to [myyra0](https://github.com/myyra0) for helping me out with th
 
 If you run the same two prompts on your own setup, I'd genuinely like to hear how yours turns out.
  
-***In dark times, should the stars also go out?***
+***"In dark times, should the stars also go out?"***
 
 <figure class="img-frame"> <img src="../img/disco.png" alt="disco"> </figure>
