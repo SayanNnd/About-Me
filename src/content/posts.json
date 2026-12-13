@@ -1,5 +1,23 @@
 [
   {
+    "slug": "stackpad",
+    "title": "StackPad: One Click to Run a Whole Dev Stack",
+    "subtitle": "I built a Windows app that saves the commands for each project, launches the whole stack in one click, and lets me switch between live logs and local URLs while multiple projects keep running.",
+    "date": "December 2026",
+    "dateIso": "2026-12",
+    "readTime": "~10 min read",
+    "tags": [
+      "Rust",
+      "Windows",
+      "Systems",
+      "Developer Tools"
+    ],
+    "accent": "amber",
+    "published": false,
+    "featuredOnHome": false,
+    "projectRepo": "StackPad"
+  },
+  {
     "slug": "harness",
     "title": "Does your harness matter? Claude CLI vs Opencode",
     "subtitle": "I ran the exact same two prompts through Claude CLI and my friend ran them through Opencode, both on Opus 5.5. A look at what actually changed between the two, and what didn't.",
